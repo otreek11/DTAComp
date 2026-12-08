@@ -36,7 +36,7 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
-      DB_URL: jdbc:postgresql://${POSTGRES_HOST}:5432/${POSTGRES_DB:-dtacomp}
+      DB_URL: jdbc:postgresql://${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB:-dtacomp}
       DB_USERNAME: ${POSTGRES_USER:-dtacomp}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-dtacomp}
       JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env (mínimo 32 bytes)}
