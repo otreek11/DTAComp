@@ -12,6 +12,7 @@ import { AboutWork } from "../../components/article/AboutWork.jsx";
 import { Breadcrumb } from "../../components/article/Breadcrumb.jsx";
 import { ArticleByline } from "../../components/article/ArticleByline.jsx";
 import { RelatedList } from "../../components/article/RelatedList.jsx";
+import { PdfViewer } from "../../components/review/PdfViewer.jsx";
 import { ConfirmModal } from "../../components/modal/ConfirmModal.jsx";
 import { ImageViewerModal } from "../../components/modal/ImageViewerModal.jsx";
 import { DangerConfirmModal } from "../../components/modal/DangerConfirmModal.jsx";
@@ -370,17 +371,7 @@ function ArtigoLeitura({ artigo }) {
 
               <article ref={corpoRef} className="dta-artigo__corpo" aria-label={artigo.titulo}>
                 {artigo.tipo === "pdf" ? (
-                  <object
-                    data={artigo.arquivoURL}
-                    type="application/pdf"
-                    className="dta-revisao__pdf-viewer"
-                    aria-label={`PDF do trabalho: ${artigo.titulo}`}
-                  >
-                    <p className="dta-meta">
-                      Seu navegador não exibe PDFs aqui.{" "}
-                      <a href={artigo.arquivoURL} target="_blank" rel="noreferrer">Abrir em nova aba</a>
-                    </p>
-                  </object>
+                  <PdfViewer caminho={artigo.arquivoURL} titulo={artigo.titulo} />
                 ) : (
                   <ArticleBody blocks={artigo.blocks} onImageClick={setImagem} />
                 )}

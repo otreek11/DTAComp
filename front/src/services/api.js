@@ -142,6 +142,23 @@ export async function request(caminho, { method = "GET", query, json, form, fall
   return data;
 }
 
+/** Baixa um arquivo protegido como Blob, enviando o token (<object> e <a> não o enviam). */
+export async function fetchArquivo(caminho, { signal } = {}) {
+  const token = getToken();
+  const res = await fetch(urlDaApi(caminho), {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    signal,
+  });
+  if (!res.ok) {
+    if (res.status === 401 && token) {
+      limparSessao();
+      window.dispatchEvent(new Event(EVENTO_LOGOUT));
+    }
+    throw new ApiError("Não foi possível carregar o arquivo.", res.status, null);
+  }
+  return res.blob();
+}
+
 function normalizarPagina(data, page, size) {
   return {
     content: Array.isArray(data?.content) ? data.content : [],
