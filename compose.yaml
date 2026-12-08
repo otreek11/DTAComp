@@ -1,0 +1,77 @@
+# Arquitetura com 4 containers e volumes dedicados para banco, imagens e PDFs:
+#   postgres -> Banco de dados PostgreSQL (volume: pgdata)
+#   api      -> Backend Spring Boot (volumes: imagens_data e pdfs_data)
+#   front    -> Frontend React/Vite servido por Nginx
+#   proxy    -> Reverse proxy Nginx (ponto de entrada único em http://localhost:8081)
+#
+# Uso:
+#   cp .env.example .env
+#   docker compose up -d --build
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dtacomp}
+      POSTGRES_USER: ${POSTGRES_USER:-dtacomp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dtacomp}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-dtacomp} -d $${POSTGRES_DB:-dtacomp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - dtacomp-net
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-dtacomp}
+      DB_USERNAME: ${POSTGRES_USER:-dtacomp}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-dtacomp}
+      JWT_SECRET: ${JWT_SECRET:-dtacomp-local-docker-secret-change-me-minimum-256-bits}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081}
+      STORAGE_ROOT: /app/storage
+    volumes:
+      - imagens_data:/app/storage/imagens
+      - pdfs_data:/app/storage/pdf
+    networks:
+      - dtacomp-net
+
+  front:
+    build: ./front
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - dtacomp-net
+
+  proxy:
+    build: ./proxy
+    restart: unless-stopped
+    depends_on:
+      - front
+      - api
+    ports:
+      - "${APP_PORT:-8081}:80"
+    networks:
+      - dtacomp-net
+
+volumes:
+  pgdata:
+  imagens_data:
+  pdfs_data:
+
+networks:
+  dtacomp-net:
+    driver: bridge
