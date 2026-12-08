@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dtacomp.api.schema.classes.ConteudoPDF;
 import com.dtacomp.api.schema.repositories.ConteudoPDFRepository;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,7 +26,7 @@ public class ConteudoPDFService {
 
     public ConteudoPDF buscarPorId(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Conteúdo PDF não encontrado: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Conteúdo PDF não encontrado: " + id));
     }
 
     @Transactional

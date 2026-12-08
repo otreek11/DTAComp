@@ -1,5 +1,6 @@
 package com.dtacomp.controller;
 
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -222,7 +223,7 @@ class AdminControllerTest {
 
     @Test
     void atualizarPerfil_usuarioInexistente_retorna404() throws Exception {
-        doThrow(new IllegalArgumentException("Usuário não encontrado"))
+        doThrow(new RecursoNaoEncontradoException("Usuário não encontrado"))
                 .when(usuarioService).alterarPerfil(eq(alvo), any());
 
         mockMvc.perform(put("/admin/usuarios/{id}/perfil", alvo).with(como(admin))
@@ -250,7 +251,7 @@ class AdminControllerTest {
 
     @Test
     void anonimizar_inexistente_retorna404() throws Exception {
-        doThrow(new IllegalArgumentException("Usuário não encontrado")).when(usuarioService).anonimizar(alvo);
+        doThrow(new RecursoNaoEncontradoException("Usuário não encontrado")).when(usuarioService).anonimizar(alvo);
 
         mockMvc.perform(delete("/admin/usuarios/{id}", alvo).with(como(admin)))
                 .andExpect(status().isNotFound());
@@ -296,7 +297,7 @@ class AdminControllerTest {
 
     @Test
     void despublicar_conteudoInexistente_retorna404() throws Exception {
-        doThrow(new IllegalArgumentException("Conteúdo não encontrado"))
+        doThrow(new RecursoNaoEncontradoException("Conteúdo não encontrado"))
                 .when(publicacaoService).despublicar(eq(alvo), any(), any());
 
         mockMvc.perform(post("/admin/conteudos/{id}/despublicar", alvo).with(como(admin))

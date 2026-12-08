@@ -24,6 +24,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 /** Armazenamento no Cloudflare R2 (API compatível com S3). Ativo com app.storage.tipo=r2. */
 @Service
@@ -95,13 +96,13 @@ public class ArmazenamentoR2Service implements ArmazenamentoService {
     @Override
     public Resource carregar(String chave) {
         if (chave == null || chave.isBlank()) {
-            throw new IllegalArgumentException("Arquivo não encontrado");
+            throw new RecursoNaoEncontradoException("Arquivo não encontrado");
         }
         try {
             return new ByteArrayResource(
                     s3.getObjectAsBytes(r -> r.bucket(bucket).key(chave)).asByteArray());
         } catch (NoSuchKeyException e) {
-            throw new IllegalArgumentException("Arquivo não encontrado", e);
+            throw new RecursoNaoEncontradoException("Arquivo não encontrado", e);
         }
     }
 

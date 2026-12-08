@@ -23,6 +23,7 @@ import com.dtacomp.dto.conteudo.ConteudoResumoResponse;
 import com.dtacomp.dto.conteudo.ImagemResponse;
 import com.dtacomp.dto.conteudo.ParecerResponse;
 import com.dtacomp.service.armazenamento.ArmazenamentoService;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 
 @Service
@@ -101,7 +102,7 @@ public class ConteudoConsultaService {
     public ArquivoConteudo carregarPdf(UUID id) {
         Conteudo conteudo = buscarVisivel(id);
         if (conteudo.getTipo() != Conteudo.TipoConteudo.PDF) {
-            throw new IllegalArgumentException("Este conteúdo não possui arquivo PDF");
+            throw new RecursoNaoEncontradoException("Este conteúdo não possui arquivo PDF");
         }
         ConteudoPDF pdf = conteudoPDFService.buscarPorId(id);
         return new ArquivoConteudo(armazenamento.carregar(pdf.getUrlArquivo()), "conteudo-" + id + ".pdf");
@@ -110,7 +111,7 @@ public class ConteudoConsultaService {
     private Conteudo buscarVisivel(UUID id) {
         Conteudo conteudo = conteudoService.buscarPorId(id);
         if (!securityService.podeVisualizarConteudo(conteudo)) {
-            throw new IllegalArgumentException("Conteúdo não encontrado: " + id);
+            throw new RecursoNaoEncontradoException("Conteúdo não encontrado: " + id);
         }
         return conteudo;
     }

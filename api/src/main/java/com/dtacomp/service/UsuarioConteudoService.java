@@ -11,6 +11,7 @@ import com.dtacomp.api.schema.classes.Conteudo;
 import com.dtacomp.api.schema.classes.UsuarioConteudo;
 import com.dtacomp.api.schema.classes.UsuarioConteudo.UsuarioConteudoPK;
 import com.dtacomp.api.schema.repositories.UsuarioConteudoRepository;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -28,7 +29,7 @@ public class UsuarioConteudoService {
 
     public UsuarioConteudo buscarPorId(UsuarioConteudoPK id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Relação usuário/conteúdo não encontrada"));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Relação usuário/conteúdo não encontrada"));
     }
 
     public List<UsuarioConteudo> buscarAutores(UUID idConteudo) {

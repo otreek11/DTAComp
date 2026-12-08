@@ -1,5 +1,6 @@
 package com.dtacomp.config.security;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Date;
 
@@ -12,6 +13,8 @@ import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import com.auth0.jwt.interfaces.DecodedJWT;
 
+import jakarta.annotation.PostConstruct;
+
 @Component
 public class JwtTokenProvider {
 
@@ -23,6 +26,16 @@ public class JwtTokenProvider {
 
     @Value("${jwt.issuer}")
     private String issuer;
+
+    private static final int TAMANHO_MINIMO_SEGREDO_BYTES = 32;
+
+    @PostConstruct
+    void validarSegredo() {
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < TAMANHO_MINIMO_SEGREDO_BYTES) {
+            throw new IllegalStateException(
+                    "jwt.secret (JWT_SECRET) deve ter pelo menos " + TAMANHO_MINIMO_SEGREDO_BYTES + " bytes");
+        }
+    }
 
     public String generateToken(UserDetails userDetails) {
         Instant now = Instant.now();

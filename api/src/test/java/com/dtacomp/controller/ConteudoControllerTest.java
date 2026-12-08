@@ -1,5 +1,6 @@
 package com.dtacomp.controller;
 
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
@@ -216,7 +217,7 @@ class ConteudoControllerTest {
     @Test
     void detalhar_inexistente_retorna404() throws Exception {
         UUID outro = UUID.randomUUID();
-        when(consultaService.detalhar(outro)).thenThrow(new IllegalArgumentException("Conteúdo não encontrado"));
+        when(consultaService.detalhar(outro)).thenThrow(new RecursoNaoEncontradoException("Conteúdo não encontrado"));
 
         mockMvc.perform(get("/conteudos/{id}", outro))
                 .andExpect(status().isNotFound());

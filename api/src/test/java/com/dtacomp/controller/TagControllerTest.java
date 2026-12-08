@@ -1,5 +1,6 @@
 package com.dtacomp.controller;
 
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -171,7 +172,7 @@ class TagControllerTest {
     @Test
     void renomear_inexistente_retorna404() throws Exception {
         UUID id = UUID.randomUUID();
-        when(tagService.renomear(id, "novo")).thenThrow(new IllegalArgumentException("Tag não encontrada"));
+        when(tagService.renomear(id, "novo")).thenThrow(new RecursoNaoEncontradoException("Tag não encontrada"));
 
         mockMvc.perform(put("/tags/{id}", id).with(como(TipoPerfil.ADMIN))
                         .contentType(MediaType.APPLICATION_JSON).content(nome("novo")))
@@ -217,7 +218,7 @@ class TagControllerTest {
     @Test
     void excluir_inexistente_retorna404() throws Exception {
         UUID id = UUID.randomUUID();
-        doThrow(new IllegalArgumentException("Tag não encontrada")).when(tagService).excluir(id);
+        doThrow(new RecursoNaoEncontradoException("Tag não encontrada")).when(tagService).excluir(id);
 
         mockMvc.perform(delete("/tags/{id}", id).with(como(TipoPerfil.ADMIN)))
                 .andExpect(status().isNotFound());

@@ -1,5 +1,6 @@
 package com.dtacomp.controller;
 
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
@@ -214,7 +215,7 @@ class RevisaoControllerTest {
 
     @Test
     void registrar_conteudoInexistente_retorna404() throws Exception {
-        doThrow(new IllegalArgumentException("Conteúdo não encontrado"))
+        doThrow(new RecursoNaoEncontradoException("Conteúdo não encontrado"))
                 .when(revisaoService).registrarRevisao(any(), any(), any(), any());
 
         mockMvc.perform(post("/revisoes").with(como(TipoPerfil.REVISOR))

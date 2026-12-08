@@ -15,6 +15,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @ConditionalOnProperty(name = "app.storage.tipo", havingValue = "local", matchIfMissing = true)
@@ -52,7 +53,7 @@ public class ArmazenamentoLocalService implements ArmazenamentoService {
     public Resource carregar(String chave) {
         Path caminho = resolverOuNull(chave);
         if (caminho == null || !Files.isRegularFile(caminho)) {
-            throw new IllegalArgumentException("Arquivo não encontrado");
+            throw new RecursoNaoEncontradoException("Arquivo não encontrado");
         }
         return new FileSystemResource(caminho);
     }

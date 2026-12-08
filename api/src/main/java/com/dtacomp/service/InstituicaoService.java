@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dtacomp.api.schema.classes.Instituicao;
 import com.dtacomp.api.schema.repositories.InstituicaoRepository;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,7 +26,7 @@ public class InstituicaoService {
 
     public Instituicao buscarPorId(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Instituição não encontrada: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Instituição não encontrada: " + id));
     }
 
     @Transactional

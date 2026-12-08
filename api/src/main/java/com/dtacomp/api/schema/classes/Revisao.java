@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -43,6 +45,7 @@ public class Revisao {
     private Usuario revisor;
 
     @Column(name="status")
+    @Enumerated(EnumType.STRING)
     private Conteudo.StatusConteudo status;
 
     @Column(name="parecer_humano", columnDefinition = "text")

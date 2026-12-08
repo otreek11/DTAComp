@@ -18,6 +18,7 @@ import com.dtacomp.dto.usuario.MeusDadosResponse.ConteudoExportado;
 import com.dtacomp.dto.usuario.MeusDadosResponse.RevisaoExportada;
 import com.dtacomp.exception.ConflitoException;
 import com.dtacomp.exception.RequisicaoInvalidaException;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -47,7 +48,7 @@ public class ContaService {
     public Usuario buscarPerfilPublico(UUID idUsuario) {
         Usuario usuario = usuarioService.buscarPorId(idUsuario);
         if (usuario.getEmail() != null && usuario.getEmail().endsWith(DOMINIO_ANONIMO)) {
-            throw new IllegalArgumentException("Usuário não encontrado: " + idUsuario);
+            throw new RecursoNaoEncontradoException("Usuário não encontrado: " + idUsuario);
         }
         return usuario;
     }

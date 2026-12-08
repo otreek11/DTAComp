@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.dtacomp.api.schema.classes.Instituicao;
 import com.dtacomp.api.schema.classes.Usuario;
 import com.dtacomp.api.schema.repositories.UsuarioRepository;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -26,12 +27,12 @@ public class UsuarioService {
 
     public Usuario buscarPorId(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado: " + id));
     }
 
     public Usuario buscarPorEmail(String email) {
         return repository.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado: " + email));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado: " + email));
     }
 
     public boolean emailExiste(String email) {

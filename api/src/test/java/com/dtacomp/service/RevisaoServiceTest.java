@@ -11,9 +11,16 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import org.springframework.security.access.AccessDeniedException;
+
+import com.dtacomp.api.schema.classes.Conteudo;
 import com.dtacomp.api.schema.classes.Conteudo.StatusConteudo;
 import com.dtacomp.api.schema.classes.Revisao;
+import com.dtacomp.api.schema.classes.Usuario;
+import com.dtacomp.api.schema.classes.UsuarioConteudo;
+import com.dtacomp.api.schema.repositories.ConteudoRepository;
 import com.dtacomp.api.schema.repositories.RevisaoRepository;
+import com.dtacomp.api.schema.repositories.UsuarioConteudoRepository;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -23,6 +30,12 @@ class RevisaoServiceTest {
 
     @Mock
     private RevisaoRepository repository;
+
+    @Mock
+    private ConteudoRepository conteudoRepository;
+
+    @Mock
+    private UsuarioConteudoRepository usuarioConteudoRepository;
 
     @InjectMocks
     private RevisaoService service;
@@ -135,5 +148,23 @@ class RevisaoServiceTest {
         assertEquals(1, resultado.size());
         assertEquals(StatusConteudo.REVISAO, resultado.get(0).getStatus());
         verify(repository).findByRevisor_IdAndStatus(idRevisor, StatusConteudo.REVISAO);
+    }
+
+    @Test
+    void registrarRevisaoRejeitaRevisorQueEhAutor() {
+        UUID idConteudo = UUID.randomUUID();
+        Usuario revisor = Usuario.builder().id(UUID.randomUUID()).perfil(Usuario.TipoPerfil.REVISOR).build();
+        Conteudo conteudo = Conteudo.builder().id(idConteudo).status(StatusConteudo.REVISAO).build();
+
+        when(conteudoRepository.findByIdParaAtualizar(idConteudo)).thenReturn(Optional.of(conteudo));
+        when(usuarioConteudoRepository.findByConteudo_IdOrderByIdxPosicaoAsc(idConteudo))
+                .thenReturn(List.of(UsuarioConteudo.builder().usuario(revisor).conteudo(conteudo).build()));
+
+        assertThrows(AccessDeniedException.class,
+                () -> service.registrarRevisao(idConteudo, revisor, true, "ok"));
+
+        verify(repository, never()).save(any());
+        verify(conteudoRepository, never()).save(any());
+        assertEquals(StatusConteudo.REVISAO, conteudo.getStatus());
     }
 }
