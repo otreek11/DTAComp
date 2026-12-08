@@ -11,11 +11,13 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
 @Service
+@ConditionalOnProperty(name = "app.storage.tipo", havingValue = "local", matchIfMissing = true)
 public class ArmazenamentoLocalService implements ArmazenamentoService {
 
     private static final Pattern PASTA_OU_EXTENSAO = Pattern.compile("[a-z0-9]{1,10}");

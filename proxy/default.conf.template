@@ -1,24 +1,24 @@
+# Processado pelo entrypoint da imagem oficial do Nginx: as variáveis de ambiente
+# (PORT, API_UPSTREAM, API_HOST_HEADER) são substituídas na subida do container.
 server {
-    listen 80;
+    listen ${PORT};
     server_name _;
 
     # Suporta upload de PDFs de até 20 MB e imagens de até 5 MB
     client_max_body_size 25m;
 
-    proxy_set_header Host $host;
+    proxy_set_header Host ${API_HOST_HEADER};
     proxy_set_header X-Real-IP $remote_addr;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_ssl_server_name on;
     proxy_read_timeout 60s;
 
     # API (Spring Boot): o front chama "/api/*" e a barra final do proxy_pass remove o prefixo.
-    # Todo o resto é do front, então rotas da SPA (/admin, ...) não colidem com as do backend.
     location /api/ {
-        proxy_pass http://api:8080/;
+        proxy_pass ${API_UPSTREAM}/;
     }
 
-    # Frontend (React SPA)
-    location / {
-        proxy_pass http://front:80;
-    }
+    # Rotas extras opcionais (no compose local, o front)
+    include /etc/nginx/dta.d/*.conf;
 }

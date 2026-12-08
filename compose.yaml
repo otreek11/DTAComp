@@ -42,6 +42,11 @@ services:
       JWT_SECRET: ${JWT_SECRET:-dtacomp-local-docker-secret-change-me-minimum-256-bits}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081}
       STORAGE_ROOT: /app/storage
+      STORAGE_TYPE: ${STORAGE_TYPE:-local}
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
     volumes:
       - imagens_data:/app/storage/imagens
       - pdfs_data:/app/storage/pdf
@@ -62,6 +67,12 @@ services:
     depends_on:
       - front
       - api
+    environment:
+      API_UPSTREAM: http://api:8080
+      API_HOST_HEADER: $$host
+    volumes:
+      # Rota do front: só existe localmente (em produção o front fica na Vercel)
+      - ./proxy/front.conf:/etc/nginx/dta.d/front.conf:ro
     ports:
       - "${APP_PORT:-8081}:80"
     networks:
