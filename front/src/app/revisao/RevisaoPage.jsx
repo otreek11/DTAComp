@@ -7,6 +7,7 @@ import { EmptyState } from "../../components/home/EmptyState.jsx";
 import { ArticleBody } from "../../components/article/ArticleBody.jsx";
 import { ReviewQueue } from "../../components/review/ReviewQueue.jsx";
 import { ReviewPanel } from "../../components/review/ReviewPanel.jsx";
+import { PdfViewer } from "../../components/review/PdfViewer.jsx";
 import { ConfirmModal } from "../../components/modal/ConfirmModal.jsx";
 import { fetchConteudoDetalhe, fetchMinhasRevisoes, fetchPendentes, registrarRevisao, urlDaApi } from "../../services/api.js";
 import { ROTULO_TIPO, formatarData, htmlParaBlocos } from "../../services/conteudo.js";
@@ -233,17 +234,7 @@ export function RevisaoPage() {
                 {trabalho.resumo && <p className="dta-serif" style={{ fontStyle: "italic", color: tokens.inkSoft }}>{trabalho.resumo}</p>}
                 {trabalho.tags?.length > 0 && <p className="dta-meta">Tags: {trabalho.tags.join(", ")}</p>}
                 {trabalho.tipo === "pdf" ? (
-                  <object
-                    data={trabalho.arquivoURL}
-                    type="application/pdf"
-                    className="dta-revisao__pdf-viewer"
-                    aria-label={`PDF do trabalho: ${trabalho.titulo}`}
-                  >
-                    <p className="dta-meta">
-                      Seu navegador não exibe PDFs aqui.{" "}
-                      <a href={trabalho.arquivoURL} target="_blank" rel="noreferrer">Abrir em nova aba</a>
-                    </p>
-                  </object>
+                  <PdfViewer caminho={trabalho.arquivoURL} titulo={trabalho.titulo} />
                 ) : (
                   <ArticleBody blocks={trabalho.blocks} />
                 )}
