@@ -39,7 +39,7 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-dtacomp}
       DB_USERNAME: ${POSTGRES_USER:-dtacomp}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-dtacomp}
-      JWT_SECRET: ${JWT_SECRET:-dtacomp-local-docker-secret-change-me-minimum-256-bits}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env (mínimo 32 bytes)}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081}
       STORAGE_ROOT: /app/storage
       STORAGE_TYPE: ${STORAGE_TYPE:-local}

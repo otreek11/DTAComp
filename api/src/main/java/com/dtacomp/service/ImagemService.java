@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dtacomp.api.schema.classes.Imagem;
 import com.dtacomp.api.schema.repositories.ImagemRepository;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,7 +26,7 @@ public class ImagemService {
 
     public Imagem buscarPorId(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Imagem não encontrada: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Imagem não encontrada: " + id));
     }
 
     public List<Imagem> buscarPorConteudoTexto(UUID idConteudoTexto) {

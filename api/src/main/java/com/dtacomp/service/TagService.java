@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.dtacomp.api.schema.classes.Tag;
 import com.dtacomp.api.schema.repositories.TagRepository;
 import com.dtacomp.exception.ConflitoException;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -31,12 +32,12 @@ public class TagService {
 
     public Tag buscarPorId(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Tag não encontrada: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Tag não encontrada: " + id));
     }
 
     public Tag buscarPorNome(String nome) {
         return repository.findByNome(nome)
-                .orElseThrow(() -> new IllegalArgumentException("Tag não encontrada: " + nome));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Tag não encontrada: " + nome));
     }
 
     public boolean nomeExiste(String nome) {

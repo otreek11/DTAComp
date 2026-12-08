@@ -1,5 +1,6 @@
 package com.dtacomp.controller;
 
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -291,7 +292,7 @@ class UsuarioControllerTest {
     @Test
     void perfilPublico_inexistente_retorna404() throws Exception {
         UUID id = UUID.randomUUID();
-        when(contaService.buscarPerfilPublico(id)).thenThrow(new IllegalArgumentException("Usuário não encontrado"));
+        when(contaService.buscarPerfilPublico(id)).thenThrow(new RecursoNaoEncontradoException("Usuário não encontrado"));
 
         mockMvc.perform(get("/usuarios/{id}/perfil", id))
                 .andExpect(status().isNotFound());

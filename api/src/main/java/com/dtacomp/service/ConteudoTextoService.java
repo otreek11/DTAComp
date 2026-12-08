@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dtacomp.api.schema.classes.ConteudoTexto;
 import com.dtacomp.api.schema.repositories.ConteudoTextRepository;
+import com.dtacomp.exception.RecursoNaoEncontradoException;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,7 +26,7 @@ public class ConteudoTextoService {
 
     public ConteudoTexto buscarPorId(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Conteúdo de texto não encontrado: " + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Conteúdo de texto não encontrado: " + id));
     }
 
     @Transactional
