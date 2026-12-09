@@ -14,7 +14,7 @@ export function AuthLayout({ kicker, title, notice, children }) {
           className="dta-serif"
           style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em", color: "#ffffff" }}
         >
-          DTA·UFMA
+          DELTΔ
         </div>
 
         <div className="dta-auth-hero-body">
