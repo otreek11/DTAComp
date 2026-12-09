@@ -24,7 +24,7 @@ import { useNav } from "../../nav/NavContext.jsx";
 import "./publicar.css";
 
 const CHAVE_RASCUNHO = "dtacomp_rascunho_publicar";
-const MAX_RESUMO = 300;
+const MAX_RESUMO = 2000;
 const MAX_PDF_BYTES = 20 * 1024 * 1024; // 20 MB (mesmo limite do backend)
 
 const MODOS = [
