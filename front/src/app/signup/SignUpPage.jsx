@@ -162,7 +162,7 @@ export function SignUpPage({ onNavigateToLogin, onSuccess }) {
     <AuthLayout
       kicker="CADASTRO"
       title="Criar conta"
-      notice={success && <><strong>Conta criada com sucesso!</strong> Seja bem-vindo(a) ao DTA · UFMA.</>}
+      notice={success && <><strong>Conta criada com sucesso!</strong> Seja bem-vindo(a) ao DELTΔ.</>}
     >
       <SignUpForm
         onSubmit={handleSubmit}

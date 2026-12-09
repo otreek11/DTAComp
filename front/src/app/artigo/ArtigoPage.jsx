@@ -212,7 +212,7 @@ function ArtigoLeitura({ artigo }) {
   const citacao = useMemo(() => {
     const hoje = new Date();
     const acesso = `${hoje.getDate()} ${MESES_ABNT[hoje.getMonth()]} ${hoje.getFullYear()}`;
-    return `${autores.map(nomeAbnt).join("; ")}. ${artigo.titulo}. DTA·UFMA – Divulgação de Trabalhos Acadêmicos, São Luís, ${formatarDataAbnt(artigo.data)}. Disponível em: ${window.location.href}. Acesso em: ${acesso}.`;
+    return `${autores.map(nomeAbnt).join("; ")}. ${artigo.titulo}. DELTΔ – Divulgação de Trabalhos Acadêmicos, São Luís, ${formatarDataAbnt(artigo.data)}. Disponível em: ${window.location.href}. Acesso em: ${acesso}.`;
   }, [artigo, autores]);
 
   // Barra de progresso de leitura: quanto do artigo já foi percorrido.
