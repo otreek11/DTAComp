@@ -33,6 +33,7 @@ const nomesAutores = (autores = []) => autores.map((a) => a.nome).filter(Boolean
  * Página de revisão: fila · trabalho · painel do revisor.
  * Pendentes: GET /revisoes/pendentes. Concluídas: GET /revisoes/minhas.
  * Decisão: POST /revisoes { idConteudo, aprovado, parecer }.
+ * Revisão cega: a autoria (nomes e instituições) só é exibida nas revisões concluídas.
  * (O painel de sugestões da IA fica oculto até existir endpoint no backend.)
  */
 export function RevisaoPage() {
@@ -83,7 +84,7 @@ export function RevisaoPage() {
         id: c.id,
         idConteudo: c.id,
         titulo: c.titulo,
-        meta: [ROTULO_TIPO[c.tipo] ?? c.tipo, `enviado em ${formatarData(c.data)}`, nomesAutores(c.autores)].filter(Boolean).join(" · "),
+        meta: [ROTULO_TIPO[c.tipo] ?? c.tipo, `enviado em ${formatarData(c.data)}`].filter(Boolean).join(" · "),
       }));
     }
     return concluidas.itens.map((r) => ({
@@ -226,7 +227,8 @@ export function RevisaoPage() {
               <>
                 <span className="dta-kicker">{ROTULO_TIPO[trabalho.tipo]} · {formatarData(trabalho.data)}</span>
                 <h2 className="dta-serif dta-revisao__titulo">{trabalho.titulo}</h2>
-                {trabalho.autores?.length > 0 && (
+                {/* Revisão cega: a autoria só aparece depois que a revisão foi concluída */}
+                {somenteLeitura && trabalho.autores?.length > 0 && (
                   <p className="dta-meta" style={{ marginTop: -8 }}>
                     {trabalho.autores.map((a) => [a.nome, a.siglaInstituicao].filter(Boolean).join(" · ")).join("; ")}
                   </p>
