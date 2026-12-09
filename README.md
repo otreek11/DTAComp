@@ -1,6 +1,6 @@
 # DTAComp
-![status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow)
-![versão](https://img.shields.io/badge/Versão-Nenhuma-red)
+![status](https://img.shields.io/badge/Status-Ativo-green)
+![versão](https://img.shields.io/badge/Versão-1.0-blue)
 ![license](https://img.shields.io/badge/Licença-MIT-green)
 
 Plataforma de Divulgação de Trabalhos Acadêmicos do curso de Ciência da Computação - UFMA.
