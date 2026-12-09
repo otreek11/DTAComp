@@ -874,7 +874,7 @@ export function PublicarPage() {
             {/* Resumo */}
             <Field
               label="Resumo"
-              hint="Até 300 caracteres. Aparece nos cartões e na busca."
+              hint="Até 2000 caracteres. Aparece nos cartões e na busca."
               id="pub-resumo"
               error={erros.resumo}
             >
